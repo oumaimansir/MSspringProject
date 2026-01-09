@@ -1,0 +1,53 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title mb-3">Nouvelle observation</h2>
+
+    <div *ngIf="message" class="alert" [ngClass]="{ 'alert-success': !isError, 'alert-error': isError }">
+      {{ message }}
+    </div>
+<form (ngSubmit)="submit()" class="form">
+  <div class="form-row">
+    <label for="capteurId">Capteur</label>
+    <input
+      id="capteurId"
+      type="number"
+      [(ngModel)]="observation.capteurId"
+      name="capteurId"
+      placeholder="ID du capteur"
+      required
+    />
+  </div>
+
+  <div class="form-row">
+    <label for="valeur">Valeur mesurée</label>
+    <input
+      id="valeur"
+      type="number"
+      [(ngModel)]="observation.valeur"
+      name="valeur"
+      placeholder="Humidité du sol (%)"
+      required
+      min="0"
+    />
+  </div>
+
+  <div class="form-row">
+    <label for="unite">Unité</label>
+    <select
+      id="unite"
+      [(ngModel)]="observation.unite"
+      name="unite"
+      required
+    >
+      <option value="HUMIDITE_SOL">Humidité du sol</option>
+      <option value="TEMPERATURE">Température</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn-main">Enregistrer</button>
+</form>
+
+<p *ngIf="message">{{ message }}</p>
+<p *ngIf="lastCreatedObservation">
+  Dernière observation ID: {{ lastCreatedObservation.id }}
+</p>
