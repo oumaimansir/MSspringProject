@@ -1,0 +1,63 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title mb-3">Capteurs</h2>
+
+    <div *ngIf="message"
+         class="alert"
+         [ngClass]="{ 'alert-success': !isError, 'alert-error': isError }">
+      {{ message }}
+    </div>
+
+    <form (ngSubmit)="ajouterCapteur()" class="mb-4">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">Type</label>
+          <input class="form-control"
+                 [(ngModel)]="nouveauCapteur.type"
+                 name="type"
+                 required />
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Parcelle</label>
+          <input type="number"
+                 class="form-control"
+                 [(ngModel)]="nouveauCapteur.parcelleId"
+                 name="parcelleId"
+                 required />
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Localisation</label>
+          <input class="form-control"
+                 [(ngModel)]="nouveauCapteur.localisation"
+                 name="localisation"
+                 required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-3">
+        Ajouter
+      </button>
+    </form>
+
+    <table class="table table-striped table-sm">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Parcelle</th>
+          <th>Localisation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of capteurs">
+          <td>{{ c.id }}</td>
+          <td>{{ c.type }}</td>
+          <td>{{ c.parcelleId }}</td>
+          <td>{{ c.localisation }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

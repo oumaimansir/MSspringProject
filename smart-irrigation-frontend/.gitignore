@@ -1,0 +1,8 @@
+smart-irrigation-frontend/node_modules/
+smart-irrigation-frontend/dist/
+smart-irrigation-frontend/.angular/
+
+backend/**/target/
+backend/**/.idea/
+backend/**/*.iml
+backend/**/.settings/

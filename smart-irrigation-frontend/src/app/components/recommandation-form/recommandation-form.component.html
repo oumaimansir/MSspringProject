@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title mb-3">Recommandation d’irrigation</h2>
+
+    <div *ngIf="message" class="alert" [ngClass]="{ 'alert-success': !isError, 'alert-error': isError }">
+      {{ message }}
+    </div>
+<form (ngSubmit)="submit()" class="form">
+  <div class="form-row">
+    <label for="obsId">ID Observation</label>
+    <input
+      id="obsId"
+      type="number"
+      [(ngModel)]="observationId"
+      name="observationId"
+      placeholder="ID de l’observation"
+      required
+    />
+  </div>
+
+  <div class="form-row">
+    <label for="lat">Latitude</label>
+    <input
+      id="lat"
+      type="number"
+      [(ngModel)]="lat"
+      name="lat"
+      step="0.0001"
+      required
+    />
+  </div>
+
+  <div class="form-row">
+    <label for="lon">Longitude</label>
+    <input
+      id="lon"
+      type="number"
+      [(ngModel)]="lon"
+      name="lon"
+      step="0.0001"
+      required
+    />
+  </div>
+
+  <button type="submit">Calculer</button>
+</form>
