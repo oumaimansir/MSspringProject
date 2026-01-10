@@ -1,0 +1,71 @@
+version: "3.8"
+
+services:
+  eureka:
+    image: smart-irrigation-eureka:latest
+    container_name: eureka
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - smart-net
+
+  config-server:
+    image: smart-irrigation-config-server:latest
+    container_name: config-server
+    depends_on:
+      - eureka
+    ports:
+      - "9999:9999"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      
+    networks:
+      - smart-net
+
+  collecte-service:
+    image: smart-irrigation-collecte-service:latest
+    container_name: collecte-service
+    depends_on:
+      - eureka
+      - config-server
+    ports:
+      - "9091:9091"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      
+    networks:
+      - smart-net
+
+  analyse-service:
+    image: smart-irrigation-analyse-service:latest
+    container_name: analyse-service
+    depends_on:
+      - eureka
+      - config-server
+    ports:
+      - "9092:9092"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - smart-net
+
+  gateway:
+    image: smart-irrigation-gateway:latest
+    container_name: gateway
+    depends_on:
+      - eureka
+      - config-server
+      - collecte-service
+      - analyse-service
+    ports:
+      - "9095:9095"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - smart-net
+
+networks:
+  smart-net:
+    driver: bridge
